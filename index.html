@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>No to Online Gambling</title>
+  <meta name="description" content="Research on the dangers of online gambling and ways to prevent addiction.">
+  <meta name="keywords" content="online gambling, addiction, research, responsible gaming, Philippines">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- Logo preload -->
+  <link rel="preload" as="image" href="TeamNoGambleACLCLogo.png">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-32x32.png">
+  <link rel="icon" sizes="192x192" href="favicon-32x32.png">
+
+  <!-- Open Graph for social sharing -->
+  <meta property="og:title" content="No to Online Gambling">
+  <meta property="og:description" content="Research on the dangers of online gambling and ways to prevent addiction.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="URL_TO_IMAGE">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: "Poppins", sans-serif; background: #000; color: #f5f5f5; overflow-x: hidden; }
+a { outline: none; text-decoration:none; }
+
+/* Marquee */
+.marquee { background: #FFD700; color: #000; font-weight: bold; padding: 10px; overflow: hidden; white-space: nowrap; }
+.marquee span { display: inline-block; padding-left: 100%; animation: scroll 15s linear infinite; }
+@keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+/* Header */
+header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: #111; border-bottom: 2px solid #FFD700; position: sticky; top: 0; z-index: 100; flex-wrap: wrap; }
+header h1 { font-size: 20px; font-weight: bold; color: #FFD700; animation: pulse 3s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.6;} }
+
+nav { display: flex; flex-wrap: wrap; gap: 10px; }
+nav a { color: #fff; font-weight: 500; transition: 0.2s; }
+nav a:hover { color: #FFD700; }
+nav a.active-link { color: #FFD700; text-decoration: underline; }
+
+.hamburger { display:none; flex-direction: column; cursor:pointer; gap:5px; }
+.hamburger div { width:25px; height:3px; background:#FFD700; border-radius:2px; }
+nav.active { display:flex; flex-direction:column; }
+
+/* Auth buttons */
+.auth-buttons button, select { margin-left: 10px; padding: 6px 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+.auth-buttons button { background: #FFD700; color: #000; }
+.auth-buttons button:hover { background: #e6c200; }
+.auth-buttons select { background: #111; color: #FFD700; border: 1px solid #FFD700; }
+
+/* Hero */
+.hero { text-align: center; padding: 80px 20px; background: linear-gradient(135deg, #000 70%, #FFD700 120%); }
+.hero h1 { font-size: 42px; margin-bottom: 15px; color: #FFD700; animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+.hero p { font-size: 18px; max-width: 700px; margin: auto; color:#ddd; animation: fadeLoop 6s infinite; }
+@keyframes fadeLoop { 0%,100%{opacity:1;} 50%{opacity:0.5;} }
+.hero .btn { margin-top: 20px; padding: 12px 24px; background:#FFD700; color:#000; border-radius:8px; font-size:16px; font-weight:bold; transition:0.3s; display:inline-block; }
+.hero .btn:hover { background:#e6c200; }
+
+/* Sections */
+section { padding: 60px 20px; max-width: 1200px; margin:auto; }
+section h2 { font-size:28px; text-align:center; margin-bottom:30px; color:#FFD700; animation:pulse 4s infinite; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+.card { background:#111; border:1px solid #FFD700; border-radius:12px; padding:20px; text-align:center; transition:0.3s; cursor:pointer; }
+.card:hover { transform:translateY(-5px); box-shadow:0 0 15px rgba(255,215,0,0.6); }
+.card h3 { margin:10px 0; color:#FFD700; }
+
+/* FAQ */
+.faq { max-width: 800px; margin:auto; }
+.faq-item { margin-bottom: 15px; border:1px solid #FFD700; border-radius:8px; overflow:hidden; }
+.faq-question { cursor:pointer; font-weight:bold; color:#FFD700; padding:15px; background:#111; display:flex; justify-content:space-between; align-items:center; }
+.faq-answer { max-height:0; overflow:hidden; transition:max-height 0.4s ease, padding 0.4s ease; background:#222; color:#ddd; padding:0 15px; }
+
+/* Footer */
+footer { text-align:center; padding:20px; background:#111; font-size:14px; color:#bbb; border-top:2px solid #FFD700; margin-top:40px; }
+
+/* Lock Screen */
+#lock-screen { position:fixed; top:0; left:0; width:100%; height:100%; background:#000; display:flex; justify-content:center; align-items:center; z-index:999; }
+.lock-content { background:#111; border:2px solid #FFD700; padding:25px; border-radius:12px; width:320px; text-align:center; color:#fff; animation:fadeLoop 6s infinite; }
+.tabs { display:flex; justify-content:space-around; margin-bottom:15px; }
+.tabs button { flex:1; padding:8px; cursor:pointer; border:none; background:#222; color:#FFD700; font-weight:bold; }
+.tabs button.active { background:#FFD700; color:#000; }
+.lock-content input { width:100%; padding:10px; margin:8px 0; border-radius:6px; border:1px solid #FFD700; background:#222; color:#fff; }
+.lock-content button.main { width:100%; padding:10px; background:#FFD700; color:#000; border:none; border-radius:6px; font-weight:bold; }
+.lock-content button.main:hover { background:#e6c200; }
+.social-buttons { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+.social-btn { padding:10px; border:none; border-radius:6px; font-weight:bold; color:#fff; display:flex; align-items:center; justify-content:center; gap:8px; }
+.facebook{background:#3b5998;} .google{background:#db4437;} .twitter{background:#1da1f2;}
+.social-btn:hover{opacity:0.85;}
+
+/* Contact form */
+form input, form textarea { width:100%; padding:10px; margin:10px 0; border-radius:6px; border:1px solid #FFD700; background:#222; color:#fff; }
+form button { background:#FFD700; color:#000; padding:10px 20px; border:none; border-radius:6px; cursor:pointer; font-weight:bold; }
+form button:hover{background:#e6c200;}
+
+/* Scroll to Top */
+#scrollTopBtn { position:fixed; bottom:20px; right:20px; z-index:1000; font-size:18px; border:none; outline:none; background:#FFD700; color:#000; cursor:pointer; padding:12px; border-radius:50%; display:none; transition:0.3s; }
+#scrollTopBtn:hover { background:#e6c200; }
+
+/* Scroll Animations */
+.fade-up { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
+.fade-up.show { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media(max-width:768px){ nav { display:none; flex-direction:column; } .hamburger { display:flex; } }
+@media(max-width:600px){ .hero h1{font-size:28px;} header{flex-direction:column; text-align:center;} }
+</style>
+</head>
+<body>
+
+<!-- Lock Screen -->
+<div id="lock-screen">
+  <div class="lock-content">
+    <div class="tabs">
+      <button id="login-tab" class="active" onclick="switchTab('login')">Login</button>
+      <button id="signup-tab" onclick="switchTab('signup')">Signup</button>
+    </div>
+    <div id="login-form">
+      <input type="text" id="login-username" placeholder="Username" aria-label="Username">
+      <input type="password" id="login-password" placeholder="Password" aria-label="Password">
+      <button class="main" onclick="login()">Login</button>
+      <p style="margin:10px 0; color:#bbb;">Or login with</p>
+      <div class="social-buttons">
+        <button class="social-btn facebook" onclick="socialSignup('Facebook')"><i class="fab fa-facebook-f"></i> Facebook</button>
+        <button class="social-btn google" onclick="socialSignup('Google')"><i class="fab fa-google"></i> Google</button>
+        <button class="social-btn twitter" onclick="socialSignup('Twitter')"><i class="fab fa-twitter"></i> Twitter</button>
+      </div>
+    </div>
+    <div id="signup-form" style="display:none;">
+      <input type="text" id="signup-username" placeholder="Username">
+      <input type="password" id="signup-password" placeholder="Password">
+      <input type="password" id="signup-confirm" placeholder="Confirm Password">
+      <button class="main" onclick="signup()">Signup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Marquee -->
+<div class="marquee"><span>⚠️ Reminder: Online gambling can lead to financial loss, addiction, and broken relationships. Choose a healthier lifestyle! ⚠️</span></div>
+
+<!-- Header -->
+<header>
+  <h1 id="site-title">No to Online Gambling</h1>
+  <div class="hamburger" onclick="toggleMenu()"><div></div><div></div><div></div></div>
+  <nav id="nav-menu">
+    <a href="#about">About</a>
+    <a href="#dangers">Dangers</a>
+    <a href="#effects">Effects</a>
+    <a href="#stats">Statistics</a>
+    <a href="#help">Help</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="auth-buttons">
+    <button id="logout-btn" style="display:none;">Logout</button>
+    <select id="language" aria-label="Select Language">
+      <option value="en">English</option>
+      <option value="fil">Filipino</option>
+    </select>
+  </div>
+</header>
+
+<!-- Hero -->
+<div class="hero fade-up">
+  <h1 id="hero-title">Stop Online Gambling Before It Stops You</h1>
+  <p id="hero-text">Our research aims to reduce the number of online gamblers by spreading awareness of its dangers and promoting healthier alternatives.</p>
+  <a href="#about" id="hero-btn" class="btn">Learn More</a>
+</div>
+
+<!-- About -->
+<section id="about" class="fade-up">
+  <h2 id="about-title">About the Study</h2>
+  <div class="card fade-up"><p id="about-text">This research explores how online gambling affects individuals, families, and society. By raising awareness, we hope to reduce participation and prevent addiction.</p></div>
+</section>
+
+<!-- Dangers -->
+<section id="dangers" class="fade-up">
+  <h2 id="dangers-title">Dangers of Online Gambling</h2>
+  <div class="grid">
+    <div class="card fade-up">
+      <h3 id="danger1-title">Financial Ruin</h3>
+      <p id="danger1-text">Leads to debts and bankruptcy.</p>
+    </div>
+    <div class="card fade-up">
+      <h3 id="danger2-title">Addiction</h3>
+      <p id="danger2-text">Hard to control impulses once hooked.</p>
+    </div>
+    <div class="card fade-up">
+      <h3 id="danger3-title">Mental Health</h3>
+      <p id="danger3-text">Stress, anxiety, and depression rise.</p>
+    </div>
+    <div class="card fade-up">
+      <h3 id="danger4-title">Broken Families</h3>
+      <p id="danger4-text">Destroys trust and relationships.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Effects -->
+<section id="effects" class="fade-up">
+  <h2 id="effects-title">Effects on Society</h2>
+  <div class="card fade-up"><p id="effects-text">Gambling affects not just players but communities. From financial crimes to weakened family ties, its impact spreads wider than many realize.</p></div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="fade-up">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq">
+    <div class="faq-item fade-up">
+      <div class="faq-question">Is online gambling illegal in the Philippines? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer"><p>Online gambling is regulated by PAGCOR. Some forms are legal, others are illegal.</p></div>
+    </div>
+    <div class="faq-item fade-up">
+      <div class="faq-question">How can I stop gambling addiction? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer"><p>Seek help from support groups like Gamblers Anonymous and responsible gaming programs.</p></div>
+    </div>
+    <div class="faq-item fade-up">
+      <div class="faq-question">Where to get help in the Philippines? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer"><p>Call the National Council on Problem Gambling hotline: 1-800-522-4700.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Statistics -->
+<section id="stats" class="fade-up">
+  <h2>Statistics</h2>
+  <canvas id="gamblingChart" style="max-width:600px; margin:auto;"></canvas>
+</section>
+
+<!-- Help -->
+<section id="help" class="fade-up">
+  <h2 id="help-title">Get Help & Resources</h2>
+  <div class="grid">
+    <!-- PAGCOR -->
+    <div class="card fade-up" onclick="window.open('https://www.pagcor.ph','_blank')">
+      <h3 id="help1-title">PAGCOR Responsible Gaming</h3>
+      <p id="help1-text">Philippines program for responsible gaming.</p>
+    </div>
+
+    <!-- Gamblers Anonymous -->
+    <div class="card fade-up" onclick="window.open('https://www.gamblersanonymous.org','_blank')">
+      <h3 id="help2-title">Gamblers Anonymous</h3>
+      <p id="help2-text">Support groups worldwide for gambling recovery.</p>
+    </div>
+
+    <!-- Hotline -->
+    <div class="card fade-up" onclick="window.open('tel:18006668668','_self')">
+      <h3 id="help3-title">Hotline</h3>
+      <p id="help3-text">1800-6-668-668</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="fade-up" style="text-align:center; padding:60px 20px;">
+  <h2>Contact Us</h2>
+  <div style="display:inline-block; text-align:left; border:2px solid #FFD700; border-radius:12px; padding:30px; margin-top:20px; max-width:320px; background:#111; color:#fff;">
+    <div style="margin-bottom:15px;">
+      <i class="fas fa-envelope" style="margin-right:10px;"></i>
+      <a href="mailto:teamnogambleaclc@gmail.com" style="color:#FFD700; text-decoration:none;">teamnogambleaclc@gmail.com</a>
+    </div>
+    <div style="margin-bottom:0;">
+      <i class="fas fa-map-marker-alt" style="margin-right:10px;"></i>
+      <a href="https://www.google.com/maps/search/ACLC+Batangas+P.+Burgos+Street" target="_blank" style="color:#FFD700; text-decoration:none;">ACLC Batangas, P. Burgos Street</a>
+    </div>
+  </div>
+  <p style="margin-top:20px; color:#bbb; font-size:14px;">CONNECT WITH US!</p>
+</section>
+
+<!-- Footer -->
+<footer class="fade-up">
+  <p id="footer-text">This website is for research and educational purposes only. We do not promote gambling.</p>
+  <p>© 2025 Team No Gamble ACLC — Created by Lanz Ferrer, AMA Computer Learning Center, Calicanto, Batangas City</p>
+</footer>
+
+<!-- Scroll Top -->
+<button id="scrollTopBtn"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+// Lock screen, login/signup
+function switchTab(tab){ document.getElementById("login-form").style.display=tab==="login"?"block":"none"; document.getElementById("signup-form").style.display=tab==="signup"?"block":"none"; document.getElementById("login-tab").classList.toggle("active",tab==="login"); document.getElementById("signup-tab").classList.toggle("active",tab==="signup"); }
+function login(){ let u=document.getElementById("login-username").value; let p=document.getElementById("login-password").value; if(!u||!p){alert("Please fill all fields");return;} localStorage.setItem("currentUser",u); document.getElementById("lock-screen").style.display="none"; document.getElementById("logout-btn").style.display="inline-block"; alert("Welcome, "+u+"!"); }
+function signup(){ let u=document.getElementById("signup-username").value; let p=document.getElementById("signup-password").value; let c=document.getElementById("signup-confirm").value; if(!u||!p||!c){alert("Fill all fields");return;} if(p!==c){alert("Passwords do not match");return;} localStorage.setItem("currentUser",u); document.getElementById("lock-screen").style.display="none"; document.getElementById("logout-btn").style.display="inline-block"; alert("Signup successful. Welcome, "+u+"!"); }
+function socialSignup(platform){ localStorage.setItem("currentUser",platform+"User"); document.getElementById("lock-screen").style.display="none"; document.getElementById("logout-btn").style.display="inline-block"; alert("Logged in with "+platform); }
+document.getElementById("logout-btn").onclick=()=>{ localStorage.removeItem("currentUser"); document.getElementById("lock-screen").style.display="flex"; document.getElementById("logout-btn").style.display="none"; };
+
+// Hamburger
+function toggleMenu(){ document.getElementById('nav-menu').classList.toggle('active'); }
+
+// On load
+window.onload=()=>{
+  if(localStorage.getItem("currentUser")){ document.getElementById("lock-screen").style.display="none"; document.getElementById("logout-btn").style.display="inline-block"; }
+
+  // Chart
+  new Chart(document.getElementById("gamblingChart"),{ type:"pie", data:{labels:["Financial Problems","Addiction","Mental Health","Broken Families"], datasets:[{data:[40,30,20,10], backgroundColor:["#FFD700","#FF5733","#3498db","#2ecc71"]}]}});
+
+  // FAQ toggle
+  document.querySelectorAll('.faq-question').forEach(q=>{ q.onclick=()=>{ const ans=q.nextElementSibling; if(ans.style.maxHeight){ ans.style.maxHeight=null; ans.style.padding='0 15px'; q.querySelector('i').classList.replace('fa-chevron-up','fa-chevron-down'); } else{ ans.style.maxHeight=ans.scrollHeight+'px'; ans.style.padding='10px 15px'; q.querySelector('i').classList.replace('fa-chevron-down','fa-chevron-up'); } }; });
+
+  // Language
+  const lang = localStorage.getItem('lang') || 'en';
+  document.getElementById('language').value=lang;
+  setLanguage(lang);
+
+  // Scroll reveal
+  const faders=document.querySelectorAll('.fade-up');
+  const observer=new IntersectionObserver((entries,obs)=>{ entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add('show'); obs.unobserve(entry.target); } }); },{threshold:0.2});
+  faders.forEach(el=>observer.observe(el));
+};
+
+// Scroll Top
+const scrollBtn=document.getElementById("scrollTopBtn");
+window.onscroll=function(){ scrollBtn.style.display=(document.body.scrollTop>300||document.documentElement.scrollTop>300)?"block":"none"; highlightNav(); };
+scrollBtn.onclick=function(){ window.scrollTo({top:0,behavior:"smooth"}); };
+function highlightNav(){ const sections=document.querySelectorAll("section"); const scrollPos=window.scrollY+200; sections.forEach(sec=>{ const id=sec.getAttribute("id"); const navLink=document.querySelector(`nav a[href="#${id}"]`); if(navLink){ if(scrollPos>=sec.offsetTop && scrollPos<sec.offsetTop+sec.offsetHeight){ navLink.classList.add("active-link"); } else{ navLink.classList.remove("active-link"); } } }); }
+
+// Language switching
+const langTexts={ fil:{'site-title':'Hindi sa Online Gambling','hero-title':'Itigil ang Online Gambling Bago Ka Mapahinto Nito','hero-text':'Layunin ng pananaliksik na mabawasan ang bilang ng online gamblers sa pamamagitan ng pagpapalaganap ng kaalaman.','about-title':'Tungkol sa Pag-aaral','about-text':'Tinutukoy ng pananaliksik na ito kung paano naaapektuhan ng online gambling ang indibidwal, pamilya, at lipunan.','dangers-title':'Panganib ng Online Gambling','danger1-title':'Pang-utang','danger1-text':'Nagdudulot ng utang at pagkabangkarote.','danger2-title':'Pagkagumon','danger2-text':'Mahirap kontrolin ang sarili kapag na-hook.','danger3-title':'Kalusugan ng Isipan','danger3-text':'Tumaas ang stress, anxiety, at depresyon.','danger4-title':'Sirang Pamilya','danger4-text':'Nasisira ang tiwala at relasyon.','effects-title':'Epekto sa Lipunan','effects-text':'Apektado hindi lang ang manlalaro kundi pati ang komunidad.','help-title':'Kumuha ng Tulong & Resources','help1-title':'PAGCOR Responsible Gaming','help1-text':'Programa ng Pilipinas para sa responsible gaming.','help2-title':'Gamblers Anonymous','help2-text':'Support groups sa buong mundo para sa gambling recovery','help3-title':'Hotline','help3-text':'Email para sa tulong: yourgmail@gmail.com'}}; 
+document.getElementById('language').onchange=function(){ const lang=this.value; setLanguage(lang); localStorage.setItem('lang',lang); }
+function setLanguage(lang){ const texts=langTexts[lang]; if(!texts)return; for(const id in texts){ const el=document.getElementById(id); if(el) el.innerText=texts[id]; } }
+</script>
+
+</body>
+</html>
